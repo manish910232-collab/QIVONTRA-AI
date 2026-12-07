@@ -4,262 +4,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QIVONTRA AI - Paid Image & Video Generator</title>
-
+<title>QIVONTRA AI - Create Beyond Limits</title>
 <style>
+:root{--bg:#090b16;--panel:#121629;--panel2:#191f36;--text:#f6f7ff;--muted:#a6acc5;--pink:#ff4fa3;--blue:#7168ff;--line:#292f49}
 *{box-sizing:border-box}
-body{
- margin:0;padding:15px;background:#080b16;color:#fff;
- font-family:Arial,sans-serif
-}
-header{text-align:center;padding:25px 0}
-.logo{font-size:34px;font-weight:900;color:#a78bfa}
-.tagline{color:#aaa;font-size:14px}
-.card{
- background:#151b2b;border:1px solid #30394d;
- border-radius:16px;padding:18px;margin:18px 0
-}
-h2{font-size:22px}
-h3{font-size:18px}
-p{line-height:1.5}
-label{display:block;margin:13px 0 7px;color:#ddd}
-textarea,input,select{
- width:100%;padding:13px;margin:6px 0 12px;
- border-radius:9px;border:1px solid #424b61;
- background:#0c1220;color:white;font-size:15px
-}
-textarea{min-height:100px}
-button{
- width:100%;padding:14px;border:0;border-radius:10px;
- background:#7955e8;color:white;font-size:16px;
- font-weight:bold;margin:7px 0
-}
-button:disabled{opacity:.5}
-button.secondary{background:#29354b}
-.credit{
- background:#252044;border-radius:14px;
- padding:22px;text-align:center;margin:18px 0
-}
-.credit strong{font-size:32px;color:#c4b5fd}
-.plan{
- background:#1b2235;border:1px solid #51417c;
- border-radius:13px;padding:17px;margin:13px 0
-}
-.price{font-size:25px;color:#c4b5fd;font-weight:bold}
-.tag{
- display:inline-block;background:#34295b;
- color:#d8ccff;padding:6px 10px;
- border-radius:20px;font-size:12px
-}
-.small{font-size:12px;color:#9ca3af;line-height:1.6}
-.status{color:#c4b5fd}
-.preview{
- width:100%;max-height:400px;object-fit:contain;
- display:none;margin-top:12px
-}
-footer{text-align:center;color:#888;padding:25px}
-hr{border:0;border-top:1px solid #30394d;margin:18px 0}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b16ed;z-index:5}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#ff4fa3,#8d75ff);color:transparent;background-clip:text}
+nav a{color:var(--muted);text-decoration:none;margin-left:17px;font-size:13px}
+button{border:0;border-radius:12px;padding:13px 18px;font-weight:bold;cursor:pointer;color:white;background:linear-gradient(100deg,var(--pink),var(--blue))}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hero{text-align:center;padding:65px 18px 45px;background:radial-gradient(ellipse at top,#29204b 0%,transparent 65%)}
+.hero h1{font-size:clamp(34px,7vw,62px);margin:0 0 14px}
+.gradient{background:linear-gradient(90deg,#ff59ad,#9a83ff);color:transparent;background-clip:text}
+.hero p{color:var(--muted);max-width:650px;margin:0 auto 25px;line-height:1.7}
+.container{width:min(1100px,92%);margin:35px auto}
+.section-title{text-align:center;font-size:28px;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);margin-bottom:28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:22px}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:22px}
+.tab{background:var(--panel2);border:1px solid var(--line)}
+.tab.active{background:linear-gradient(100deg,var(--pink),var(--blue))}
+label{display:block;font-size:13px;color:#d9dcf0;margin:16px 0 8px}
+input,select,textarea{width:100%;background:#0c1020;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.choices{display:flex;gap:9px;flex-wrap:wrap}
+.choice{background:#0c1020;border:1px solid var(--line);padding:11px 14px;border-radius:10px;color:#dfe2f5;cursor:pointer}
+.choice.selected{border-color:var(--pink);background:#38203d}
+.notice{background:#211d36;border:1px solid #514078;padding:13px;border-radius:12px;color:#d9d2ff;font-size:13px;line-height:1.6;margin:15px 0}
+.preview{min-height:150px;border:1px dashed #515878;border-radius:15px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:20px;margin-top:16px}
+.full{width:100%;margin-top:17px}
+.wallet{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wallet strong{font-size:25px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}
+.plan h3{margin:0 0 10px}
+.price{font-size:27px;font-weight:900;margin:12px 0}
+.plan p,.plan li{color:var(--muted);font-size:13px;line-height:1.7}
+.plan ul{padding-left:18px}
+.plan button{width:100%;margin-top:10px}
+.tag{display:inline-block;background:#38203d;color:#ff9bc9;padding:5px 9px;border-radius:20px;font-size:11px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:15px}
+.feature p{color:var(--muted);font-size:13px;line-height:1.6}
+footer{text-align:center;border-top:1px solid var(--line);padding:28px;color:var(--muted);font-size:12px;line-height:1.8}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:750px){nav{display:none}.plans{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.hero{padding-top:48px}.panel{padding:16px}}
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="logo">QIVONTRA AI</div>
- <p class="tagline">Create Images • Create Videos • AI Voice</p>
- <span class="tag">PAID AI GENERATION</span>
+ <nav>
+  <a href="#create">Create</a>
+  <a href="#plans">Plans</a>
+  <a href="#features">Features</a>
+ </nav>
+ <button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">View Plans</button>
 </header>
 
-<section class="credit">
- <h2>Your Credits Wallet</h2>
- <strong id="credits">0</strong>
- <p>One Wallet for Images and Videos</p>
- <p class="small">
- No free credits. Purchase a paid plan to get credits.
- </p>
+<section class="hero">
+ <h1>Create Beyond <span class="gradient">Limits</span></h1>
+ <p>Turn your imagination into stunning AI images and videos. Create, explore and bring your ideas to life with QIVONTRA AI.</p>
+ <button onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">Start Creating</button>
 </section>
 
-<section class="card" id="plans">
- <h2>💎 Choose Your Paid Plan</h2>
- <p>Choose a membership period. Use one credit balance for both AI Images and Videos.</p>
-
- <div class="plan">
-  <span class="tag">1 MONTH</span>
-  <h3>Monthly Plan</h3>
-  <div class="price">Price Coming Soon</div>
-  <p>Paid Credits: To Be Announced</p>
-  <p class="small">Image + Video generation access</p>
-  <button onclick="buyPlan('1 Month')">Choose Monthly Plan</button>
+<div class="container">
+ <div class="panel wallet">
+  <div>
+   <div class="small">YOUR CREDITS WALLET</div>
+   <strong>Buy credits to create</strong>
+   <div class="small">One wallet for both Image and Video generation.</div>
+  </div>
+  <button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">Get Credits</button>
  </div>
 
- <div class="plan">
-  <span class="tag">3 MONTHS</span>
-  <h3>Quarterly Plan</h3>
-  <div class="price">Price Coming Soon</div>
-  <p>Paid Credits: To Be Announced</p>
-  <p class="small">Image + Video generation access</p>
-  <button onclick="buyPlan('3 Months')">Choose 3 Month Plan</button>
- </div>
+ <section id="create">
+  <h2 class="section-title">AI Creation Studio</h2>
+  <p class="sub">Choose what you want to create</p>
+  <div class="panel">
+   <div class="tabs">
+    <button class="tab active" id="imageTab" onclick="setMode('image')">Image</button>
+    <button class="tab" id="videoTab" onclick="setMode('video')">Video</button>
+   </div>
 
- <div class="plan">
-  <span class="tag">6 MONTHS</span>
-  <h3>Half-Yearly Plan</h3>
-  <div class="price">Price Coming Soon</div>
-  <p>Paid Credits: To Be Announced</p>
-  <p class="small">Image + Video generation access</p>
-  <button onclick="buyPlan('6 Months')">Choose 6 Month Plan</button>
- </div>
+   <label>Describe your imagination</label>
+   <textarea id="prompt" placeholder="Describe the image or video you want to create..."></textarea>
 
- <div class="plan">
-  <span class="tag">12 MONTHS</span>
-  <h3>Yearly Plan</h3>
-  <div class="price">Price Coming Soon</div>
-  <p>Paid Credits: To Be Announced</p>
-  <p class="small">Image + Video generation access</p>
-  <button onclick="buyPlan('1 Year')">Choose Yearly Plan</button>
- </div>
+   <div class="grid">
+    <div>
+     <label>Aspect Ratio</label>
+     <select id="ratio">
+      <option>9:16 Portrait</option>
+      <option>16:9 Landscape</option>
+      <option>1:1 Square</option>
+     </select>
+    </div>
+    <div>
+     <label>Style</label>
+     <select id="style">
+      <option>Realistic</option>
+      <option>Cinematic</option>
+      <option>3D Animation</option>
+      <option>Anime</option>
+      <option>Pixar Style</option>
+      <option>Fantasy</option>
+     </select>
+    </div>
+   </div>
 
- <p class="small">
- Plans are currently in preview mode. Payment is not connected.
- No money will be collected.
- </p>
-</section>
+   <div id="videoOptions" style="display:none">
+    <div class="grid">
+     <div>
+      <label>Video Duration</label>
+      <select id="duration">
+       <option value="8">8 Seconds</option>
+       <option value="10">10 Seconds</option>
+       <option value="20">20 Seconds</option>
+      </select>
+     </div>
+     <div>
+      <label>Video Quality</label>
+      <select id="quality">
+       <option value="720p">720p HD</option>
+       <option value="1080p">1080p Full HD</option>
+      </select>
+     </div>
+    </div>
 
-<section class="card">
- <h2>🎨 AI Image Generator</h2>
- <label>Write your Image Prompt</label>
- <textarea id="imagePrompt"
- placeholder="Describe the image you want to create..."></textarea>
- <button class="secondary" onclick="copyPrompt('imagePrompt')">
- Copy Image Prompt
- </button>
- <button disabled>Generate Image - Paid Credits Required</button>
- <p class="small">
- Image generation will start after secure Credits Wallet and AI API integration.
- </p>
-</section>
+    <label>AI Voice Language</label>
+    <select id="voiceLanguage">
+     <option>Hindi</option>
+     <option>English</option>
+     <option>Hinglish</option>
+     <option>No Voice</option>
+    </select>
 
-<section class="card">
- <h2>🎬 AI Video Generator</h2>
+    <label>Voice Type</label>
+    <select id="voiceType">
+     <option>Male Voice</option>
+     <option>Female Voice</option>
+    </select>
 
- <label>Upload Reference Image</label>
- <input type="file" id="referenceImage" accept="image/*">
+    <div class="grid">
+     <div>
+      <label>Background Music</label>
+      <select id="music">
+       <option>On</option>
+       <option>Off</option>
+      </select>
+     </div>
+     <div>
+      <label>Sound Effects</label>
+      <select id="effects">
+       <option>On</option>
+       <option>Off</option>
+      </select>
+     </div>
+    </div>
 
- <label>Write your Video Prompt</label>
- <textarea id="videoPrompt"
- placeholder="Describe the scene and movement..."></textarea>
+    <label>Reference Image (Optional)</label>
+    <input type="file" id="reference" accept="image/*">
+   </div>
 
- <button class="secondary" onclick="copyPrompt('videoPrompt')">
- Copy Video Prompt
- </button>
+   <div id="imageOptions">
+    <label>Image Quality</label>
+    <select id="imageQuality">
+     <option>Standard</option>
+     <option>High Quality</option>
+    </select>
+   </div>
 
- <hr>
- <h3>Video Settings</h3>
+   <div class="notice">
+    <strong>Generation is not activated yet.</strong><br>
+    AI provider, secure backend and actual credit costs must be configured before generation can start. No free credits are provided in the planned paid model.
+   </div>
+   <button class="full" disabled>Generate (Coming Soon)</button>
+   <div class="preview">
+    Your generated image or video preview will appear here after the AI service is connected.
+   </div>
+   <div class="grid">
+    <button disabled>Download Image</button>
+    <button disabled>Download Video</button>
+   </div>
+   <p class="small">Download options will work after real generation is connected.</p>
+  </div>
+ </section>
 
- <label>Video Quality</label>
- <select id="quality">
-  <option value="720p">720p HD</option>
- </select>
+ <section id="plans">
+  <h2 class="section-title">Choose Your Plan</h2>
+  <p class="sub">One Credits Pack for Images and Videos</p>
+  <div class="notice">
+   These are proposed preview prices only. Credit quantities, usage limits and final prices will be decided after checking actual AI API costs, payment fees and taxes. Checkout is not active.
+  </div>
+  <div class="plans">
+   <div class="plan">
+    <span class="tag">Monthly</span>
+    <h3>1 Month</h3>
+    <div class="price">₹499</div>
+    <p>One combined Image + Video credits pack.</p>
+    <ul><li>Image generation access</li><li>Video generation access</li><li>One wallet</li></ul>
+    <button disabled>Coming Soon</button>
+   </div>
+   <div class="plan">
+    <span class="tag">Popular</span>
+    <h3>3 Months</h3>
+    <div class="price">₹1,299</div>
+    <p>One combined Image + Video credits pack.</p>
+    <ul><li>Image generation access</li><li>Video generation access</li><li>One wallet</li></ul>
+    <button disabled>Coming Soon</button>
+   </div>
+   <div class="plan">
+    <span class="tag">Value Plan</span>
+    <h3>6 Months</h3>
+    <div class="price">₹2,499</div>
+    <p>One combined Image + Video credits pack.</p>
+    <ul><li>Image generation access</li><li>Video generation access</li><li>One wallet</li></ul>
+    <button disabled>Coming Soon</button>
+   </div>
+   <div class="plan">
+    <span class="tag">Yearly</span>
+    <h3>12 Months</h3>
+    <div class="price">₹4,499</div>
+    <p>One combined Image + Video credits pack.</p>
+    <ul><li>Image generation access</li><li>Video generation access</li><li>One wallet</li></ul>
+    <button disabled>Coming Soon</button>
+   </div>
+  </div>
+ </section>
 
- <label>Video Duration</label>
- <select id="duration">
-  <option value="8">8 Seconds</option>
- </select>
+ <section id="features" style="margin-top:45px">
+  <h2 class="section-title">Why QIVONTRA AI?</h2>
+  <p class="sub">Everything you need to create amazing content</p>
+  <div class="feature-grid">
+   <div class="feature"><h3>🎨 AI Images</h3><p>Bring your image ideas to life with creative AI tools.</p></div>
+   <div class="feature"><h3>🎬 AI Videos</h3><p>Create videos with different durations and quality options.</p></div>
+   <div class="feature"><h3>🎙️ AI Voice</h3><p>Planned Hindi, English and Hinglish voice options.</p></div>
+   <div class="feature"><h3>🎵 Music</h3><p>Add background music and sound effects to videos.</p></div>
+   <div class="feature"><h3>📥 Downloads</h3><p>Download your generated images and videos to your device.</p></div>
+   <div class="feature"><h3>💳 One Wallet</h3><p>Use one combined credits wallet for images and videos.</p></div>
+  </div>
+ </section>
 
- <label>Video Format</label>
- <select id="format">
-  <option value="9:16">9:16 - Reels / Shorts</option>
-  <option value="16:9">16:9 - YouTube</option>
-  <option value="1:1">1:1 - Square</option>
- </select>
-
- <hr>
- <h3>🎙️ AI Voice</h3>
-
- <label>Voice Language</label>
- <select id="voiceLanguage">
-  <option>Hindi</option>
-  <option>English</option>
-  <option>Hinglish</option>
- </select>
-
- <label>Voice Type</label>
- <select id="voiceType">
-  <option>Male</option>
-  <option>Female</option>
- </select>
-
- <label>Voice Script</label>
- <textarea id="voiceScript"
- placeholder="Write your voice dialogue..."></textarea>
-
- <label>
-  <input type="checkbox" id="music" checked>
-  Background Music
- </label>
-
- <label>
-  <input type="checkbox" id="soundEffects" checked>
-  Sound Effects
- </label>
-
- <button disabled>Generate Video - Paid Credits Required</button>
-
- <p class="small">
- Video generation will start after secure Credits Wallet and AI API integration.
- </p>
-</section>
-
-<section class="card">
- <h2>📥 Download Your Creation</h2>
- <p>Generated Images and Videos will be available for download after generation.</p>
- <p class="small">
- No permanent media storage is promised at this stage.
- </p>
-</section>
-
-<section class="card">
- <h2>About QIVONTRA AI</h2>
- <p>
- QIVONTRA AI is an AI Image and Video creation platform.
- Create images, videos, voice content and download your creations.
- </p>
- <p class="small">
- All AI generation features are paid. No free generation or free credits.
- </p>
-</section>
+ <section style="margin-top:40px">
+  <h2 class="section-title">Important Information</h2>
+  <div class="panel">
+   <p class="small">QIVONTRA AI is currently a website design preview. Actual AI generation, user accounts, secure credits, payment processing and downloads require backend development and service-provider integration.</p>
+   <p class="small">Video durations and 720p/1080p quality options are planned interface choices. Actual availability depends on the selected AI provider and its supported features. Longer videos may require combining multiple clips.</p>
+   <p class="small">Final plans, credit amounts and purchase terms will be published only after cost testing and approval.</p>
+  </div>
+ </section>
+</div>
 
 <footer>
- <strong>QIVONTRA AI</strong>
- <p class="small">Create Something Amazing</p>
+ <div class="logo">QIVONTRA AI</div>
+ Create Beyond Limits<br>
+ © 2026 QIVONTRA AI. All rights reserved.
 </footer>
 
 <script>
-function buyPlan(plan){
- alert(
-  plan + " selected. Secure payment is coming soon. No payment has been collected."
- );
-}
-
-function copyPrompt(id){
- const field=document.getElementById(id);
- const value=field.value.trim();
-
- if(!value){
-  alert("Please write your prompt first.");
-  return;
- }
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(value)
-   .then(()=>alert("Prompt copied!"))
-   .catch(()=>alert("Please copy the prompt manually."));
- }else{
-  alert("Please copy the prompt manually.");
- }
+let mode="image";
+function setMode(next){
+ mode=next;
+ document.getElementById("imageTab").classList.toggle("active",mode==="image");
+ document.getElementById("videoTab").classList.toggle("active",mode==="video");
+ document.getElementById("videoOptions").style.display=mode==="video"?"block":"none";
+ document.getElementById("imageOptions").style.display=mode==="image"?"block":"none";
 }
 </script>
-
 </body>
- </html>
- 
+                                                                                                           </html>
+                                                                                                           
