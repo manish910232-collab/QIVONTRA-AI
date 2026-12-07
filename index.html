@@ -4,377 +4,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QIVONTRA AI</title>
+<title>QIVONTRA AI - Image & Video Generator</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;background:#080b16;color:#fff;
+ font-family:Arial,sans-serif
 }
-
-body {
-  margin: 0;
-  padding: 18px;
-  background: #080b16;
-  color: white;
-  font-family: Arial, sans-serif;
+header{text-align:center;padding:22px 0}
+.logo{font-size:32px;font-weight:800;color:#a78bfa}
+.tagline{color:#aaa;font-size:14px}
+.card{
+ background:#151b2b;border:1px solid #30394d;
+ border-radius:15px;padding:17px;margin:18px 0
 }
-
-header {
-  text-align: center;
-  padding: 20px 0;
+h2{font-size:21px;margin:0 0 16px}
+h3{font-size:16px}
+label{display:block;font-size:14px;margin-top:12px;color:#ddd}
+textarea,input[type="text"],select{
+ width:100%;padding:13px;margin:8px 0 12px;
+ border-radius:9px;border:1px solid #424b61;
+ background:#0c1220;color:white;font-size:15px
 }
-
-header h1 {
-  color: #a78bfa;
-  font-size: 30px;
+textarea{min-height:100px;resize:vertical}
+input[type="file"]{width:100%;margin:10px 0;color:#ddd}
+input[type="checkbox"]{width:18px;height:18px;vertical-align:middle}
+button{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:#7955e8;color:white;font-size:16px;
+ font-weight:bold;margin:7px 0;cursor:pointer
 }
-
-header p {
-  color: #aaa;
+button.secondary{background:#29354b}
+button:disabled{opacity:.5}
+.credit{
+ background:#252044;border-radius:12px;padding:15px;
+ text-align:center;margin:15px 0
 }
-
-.card {
-  background: #151a2b;
-  border: 1px solid #343b55;
-  border-radius: 16px;
-  padding: 17px;
-  margin: 18px 0;
+.credit strong{color:#c4b5fd;font-size:25px}
+.preview{
+ width:100%;max-height:400px;object-fit:contain;
+ background:#05070c;border-radius:10px;margin-top:12px
 }
-
-h2 {
-  font-size: 21px;
-  color: #c4b5fd;
+.download{
+ display:none;background:#16834c;text-align:center;
+ padding:13px;border-radius:9px;color:white;
+ text-decoration:none;margin-top:10px;font-weight:bold
 }
-
-label {
-  display: block;
-  margin: 15px 0 8px;
-}
-
-textarea, select {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #444b68;
-  background: #090e1d;
-  color: white;
-  font-size: 16px;
-}
-
-textarea {
-  min-height: 115px;
-  resize: vertical;
-}
-
-button {
-  border: 0;
-  border-radius: 10px;
-  padding: 13px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.copy {
-  background: #333c58;
-  color: white;
-  width: 100%;
-  margin-top: 9px;
-}
-
-.generate {
-  background: #7652ed;
-  color: white;
-  width: 100%;
-  margin-top: 12px;
-}
-
-.download {
-  background: #159b65;
-  color: white;
-  width: 100%;
-  margin-top: 12px;
-}
-
-.preview {
-  width: 100%;
-  border-radius: 12px;
-  margin-top: 15px;
-  background: #080b16;
-}
-
-.status {
-  color: #fbbf24;
-  font-size: 14px;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  color: #999;
-  padding: 25px 0;
-}
+.status{font-size:14px;color:#c4b5fd;min-height:20px}
+.small{font-size:12px;color:#9ca3af;line-height:1.6}
+.row{display:flex;gap:12px}
+.row>*{flex:1;min-width:0}
+.option{display:flex;align-items:center;gap:7px;margin:12px 0}
+footer{text-align:center;color:#777;padding:25px 0}
+hr{border:0;border-top:1px solid #30394d;margin:18px 0}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>QIVONTRA AI</h1>
-  <p>AI Image & Video Generator</p>
-  <p>✨ Create Amazing AI Videos</p>
+ <div class="logo">QIVONTRA AI</div>
+ <p class="tagline">Create Images • Create Videos • AI Voice</p>
 </header>
 
-<!-- IMAGE GENERATOR -->
+<section class="credit">
+ <h3>Your Credits</h3>
+ <p>Free Video Credits</p>
+ <strong id="freeCredits">2</strong>
+ <hr>
+ <p>Paid Video Credits</p>
+ <strong id="paidCredits">0</strong>
+ <p class="small">Your credits are currently in demo mode.</p>
+</section>
 
-<div class="card">
+<section class="card">
+ <h2>🎨 AI Image Generator</h2>
 
-<h2>🖼️ AI Image Generator</h2>
+ <label>Write your image prompt</label>
+ <textarea id="imagePrompt" placeholder="Describe the image you want to create..."></textarea>
 
-<label>Enter Image Prompt</label>
+ <button class="secondary" onclick="copyPrompt('imagePrompt')">Copy Image Prompt</button>
+ <button id="imageButton" onclick="generateImage()">Generate Image</button>
 
-<textarea id="imagePrompt"
-placeholder="Describe the image you want to create..."></textarea>
+ <p class="status" id="imageStatus"></p>
 
-<button class="copy" onclick="copyText('imagePrompt')">
-📋 Copy Image Prompt
-</button>
+ <img id="imagePreview" class="preview" style="display:none" alt="Generated image">
 
-<button class="generate" onclick="generateImage()">
-✨ Generate Image
-</button>
+ <a id="imageDownload" class="download" download="qivontra-image.png">
+ ⬇ Download Image
+ </a>
+</section>
 
-<p class="status" id="imageStatus"></p>
+<section class="card">
+ <h2>🎬 AI Video Generator</h2>
 
-<img id="imagePreview" class="preview" hidden>
+ <label>Upload your reference image</label>
+ <input type="file" id="referenceImage" accept="image/*">
 
-<a id="imageDownload" download="qivontra-image.png" hidden>
-<button class="download">Download Image</button>
-</a>
+ <label>Write your video prompt</label>
+ <textarea id="videoPrompt" placeholder="Describe the movement, camera angle and scene..."></textarea>
 
-</div>
+ <button class="secondary" onclick="copyPrompt('videoPrompt')">Copy Video Prompt</button>
 
-<!-- VIDEO GENERATOR -->
+ <hr>
 
-<div class="card">
+ <h3>⚙️ Video Settings</h3>
 
-<h2>🎬 AI Video Generator</h2>
+ <label>Video Quality</label>
+ <select id="quality">
+  <option value="HD">HD</option>
+  <option value="Full HD">Full HD</option>
+ </select>
 
-<label>Enter Video Prompt</label>
+ <label>Video Duration</label>
+ <select id="duration">
+  <option value="5">5 Seconds</option>
+  <option value="10">10 Seconds</option>
+  <option value="15">15 Seconds</option>
+  <option value="30">30 Seconds</option>
+ </select>
 
-<textarea id="videoPrompt"
-placeholder="Describe your video scene, camera movement and actions..."></textarea>
+ <label>Video Format</label>
+ <select id="format">
+  <option value="9:16">9:16 - Instagram Reels / Shorts</option>
+  <option value="16:9">16:9 - YouTube</option>
+  <option value="1:1">1:1 - Square</option>
+ </select>
 
-<button class="copy" onclick="copyText('videoPrompt')">
-📋 Copy Video Prompt
-</button>
+ <hr>
 
-<label>Upload Reference Image (Optional)</label>
+ <h3>🎙️ Integrated AI Voice</h3>
 
-<input type="file" id="referenceImage" accept="image/*">
+ <label>Voice Language</label>
+ <select id="voiceLanguage">
+  <option value="Hindi">Hindi</option>
+  <option value="English">English</option>
+  <option value="Hinglish">Hinglish</option>
+ </select>
 
-<label>Video Quality</label>
+ <label>Voice Type</label>
+ <select id="voiceType">
+  <option value="Male">Male Voice</option>
+  <option value="Female">Female Voice</option>
+ </select>
 
-<select id="quality">
-<option value="720p">HD 720p</option>
-<option value="1080p">Full HD 1080p</option>
-</select>
+ <label>Voice Script</label>
+ <textarea id="voiceScript" placeholder="Write the dialogue or narration for your video..."></textarea>
 
-<label>Video Duration</label>
+ <div class="option">
+  <input type="checkbox" id="music" checked>
+  <label for="music">Background Music</label>
+ </div>
 
-<select id="duration">
-<option value="5">5 Seconds</option>
-<option value="10">10 Seconds</option>
-<option value="15">15 Seconds</option>
-</select>
+ <div class="option">
+  <input type="checkbox" id="soundEffects" checked>
+  <label for="soundEffects">Sound Effects</label>
+ </div>
 
-<label>Video Format</label>
+ <button id="videoButton" onclick="generateVideo()">Generate Video</button>
 
-<select id="format">
-<option value="9:16">Vertical 9:16</option>
-<option value="16:9">Landscape 16:9</option>
-<option value="1:1">Square 1:1</option>
-</select>
+ <p class="status" id="videoStatus"></p>
 
-<button class="generate" onclick="generateVideo()">
-🚀 Generate Video
-</button>
+ <video id="videoPreview" class="preview" controls playsinline style="display:none"></video>
 
-<p class="status" id="videoStatus"></p>
+ <a id="videoDownload" class="download" download="qivontra-video.mp4">
+ ⬇ Download Video
+ </a>
+</section>
 
-<video id="videoPreview" class="preview" controls hidden></video>
+<section class="card">
+ <h2>💎 Paid Credits</h2>
 
-<a id="videoDownload" download="qivontra-video.mp4" hidden>
-<button class="download">⬇ Download Video</button>
-</a>
+ <p>Get more video credits when your free credits are finished.</p>
 
-</div>
+ <p class="small">
+ Paid Credits purchase is coming soon. Payment Gateway is not connected yet.
+ No payment will be collected now.
+ </p>
 
-<!-- AI VOICE -->
+ <button onclick="alert('Paid Credits will be available after secure Payment Gateway integration.')">
+ Buy Paid Credits - Coming Soon
+ </button>
+</section>
 
-<div class="card">
-
-<h2>🎙️ Integrated AI Voice</h2>
-
-<p>AI Voice will be generated together with the video.</p>
-
-<label>Voice Language</label>
-
-<select id="voiceLanguage">
-<option value="Hindi">Hindi</option>
-<option value="English">English</option>
-<option value="Hinglish">Hindi + English</option>
-</select>
-
-<label>Voice Type</label>
-
-<select id="voiceType">
-<option value="Male">Male Voice</option>
-<option value="Female">Female Voice</option>
-</select>
-
-<label>Voice Script</label>
-
-<textarea id="voiceScript"
-placeholder="Enter the dialogue or narration for your video..."></textarea>
-
-<label>
-<input type="checkbox" id="backgroundMusic" checked>
- Background Music
-</label>
-
-<label>
-<input type="checkbox" id="soundEffects" checked>
- Sound Effects
-</label>
-
-<p class="status">
-AI Voice, music and sound effects will be combined in the final video when the video generation service is connected.
-</p>
-
-</div>
+<section class="card">
+ <h3>About QIVONTRA AI</h3>
+ <p class="small">
+ Create AI images and videos with integrated voice, music and sound effects.
+ Download your generated creations to your device.
+ </p>
+</section>
 
 <footer>
-  <h3>QIVONTRA AI ❤️</h3>
-  <p>Imagine • Create • Download</p>
+ <div>QIVONTRA AI</div>
+ <p class="small">Create Something Amazing</p>
 </footer>
 
 <script>
+/*
+  BACKEND CONNECTION:
+  Image API: POST /api/generate-image
+  Expected response: { "imageUrl": "https://..." }
 
-function copyText(id) {
-  const text = document.getElementById(id).value;
+  Video API: POST /api/generate-video
+  Expected response: { "videoUrl": "https://..." }
 
-  if (!text.trim()) {
-    alert("Please enter a prompt first!");
-    return;
-  }
+  These endpoints must be built on a backend before
+  real AI generation can work.
+*/
 
+const API_BASE = "";
+
+let freeCredits = Number(
+ localStorage.getItem("qivontraFreeCredits") ?? 2
+);
+
+let paidCredits = Number(
+ localStorage.getItem("qivontraPaidCredits") ?? 0
+);
+
+function updateCredits(){
+ document.getElementById("freeCredits").textContent=freeCredits;
+ document.getElementById("paidCredits").textContent=paidCredits;
+
+ localStorage.setItem("qivontraFreeCredits",freeCredits);
+ localStorage.setItem("qivontraPaidCredits",paidCredits);
+}
+
+function copyPrompt(id){
+ const text=document.getElementById(id).value.trim();
+
+ if(!text){
+  alert("Please write a prompt first.");
+  return;
+ }
+
+ if(navigator.clipboard && window.isSecureContext){
   navigator.clipboard.writeText(text)
-    .then(() => alert("Copied successfully!"))
-    .catch(() => alert("Please copy the text manually."));
+   .then(()=>alert("Prompt copied!"))
+   .catch(()=>alert("Please select and copy the prompt manually."));
+ }else{
+  alert("Please select and copy the prompt manually.");
+ }
 }
 
-async function generateImage() {
+async function generateImage(){
+ const prompt=document.getElementById("imagePrompt").value.trim();
+ const status=document.getElementById("imageStatus");
+ const button=document.getElementById("imageButton");
 
-  const prompt = document.getElementById("imagePrompt").value;
+ if(!prompt){
+  alert("Please write an image prompt.");
+  return;
+ }
 
-  if (!prompt.trim()) {
-    alert("Please enter Image Prompt!");
-    return;
+ button.disabled=true;
+ status.textContent="Connecting to Image Generator...";
+
+ try{
+  const response=await fetch(API_BASE+"/api/generate-image",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({prompt:prompt})
+  });
+
+  if(!response.ok){
+   throw new Error("Image generation failed.");
   }
 
-  const status = document.getElementById("imageStatus");
-  status.innerText = "Connecting to AI Image Generator...";
+  const data=await response.json();
 
-  try {
-    const response = await fetch("/api/generate-image", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({prompt})
-    });
-
-    if (!response.ok) throw new Error("API not connected");
-
-    const data = await response.json();
-
-    if (!data.imageUrl) throw new Error("Image not returned");
-
-    const image = document.getElementById("imagePreview");
-    image.src = data.imageUrl;
-    image.hidden = false;
-
-    const download = document.getElementById("imageDownload");
-    download.href = data.imageUrl;
-    download.hidden = false;
-
-    status.innerText = "Image generated successfully!";
-
-  } catch (error) {
-    status.innerText =
-      "AI Image API is not connected yet. Backend setup required.";
+  if(!data.imageUrl){
+   throw new Error("Image URL missing.");
   }
+
+  const preview=document.getElementById("imagePreview");
+  const download=document.getElementById("imageDownload");
+
+  preview.src=data.imageUrl;
+  preview.style.display="block";
+
+  download.href=data.imageUrl;
+  download.style.display="block";
+
+  status.textContent="Image generated successfully!";
+
+ }catch(error){
+  status.textContent="Image Backend/API abhi connect nahi hai. Backend banana baaki hai.";
+ }finally{
+  button.disabled=false;
+ }
 }
 
-async function generateVideo() {
+async function generateVideo(){
+ const prompt=document.getElementById("videoPrompt").value.trim();
+ const image=document.getElementById("referenceImage").files[0];
+ const status=document.getElementById("videoStatus");
+ const button=document.getElementById("videoButton");
 
-  const prompt = document.getElementById("videoPrompt").value;
+ if(!prompt){
+  alert("Please write your video prompt.");
+  return;
+ }
 
-  if (!prompt.trim()) {
-    alert("Please enter Video Prompt!");
-    return;
+ if(!image){
+  alert("Please upload a reference image.");
+  return;
+ }
+
+ if(freeCredits<=0 && paidCredits<=0){
+  status.textContent="Your free credits are finished. Paid Credits will be available soon.";
+  return;
+ }
+
+ button.disabled=true;
+ status.textContent="Sending request to Video Generator...";
+
+ try{
+  const formData=new FormData();
+
+  formData.append("prompt",prompt);
+  formData.append("image",image);
+  formData.append("quality",document.getElementById("quality").value);
+  formData.append("duration",document.getElementById("duration").value);
+  formData.append("format",document.getElementById("format").value);
+  formData.append("voiceLanguage",document.getElementById("voiceLanguage").value);
+  formData.append("voiceType",document.getElementById("voiceType").value);
+  formData.append("voiceScript",document.getElementById("voiceScript").value);
+  formData.append("backgroundMusic",document.getElementById("music").checked);
+  formData.append("soundEffects",document.getElementById("soundEffects").checked);
+
+  const response=await fetch(API_BASE+"/api/generate-video",{
+   method:"POST",
+   body:formData
+  });
+
+  if(!response.ok){
+   throw new Error("Video generation failed.");
   }
 
-  const status = document.getElementById("videoStatus");
-  status.innerText = "Connecting to AI Video Generator...";
+  const data=await response.json();
 
-  const file = document.getElementById("referenceImage").files[0];
-
-  const formData = new FormData();
-
-  formData.append("prompt", prompt);
-  formData.append("quality", document.getElementById("quality").value);
-  formData.append("duration", document.getElementById("duration").value);
-  formData.append("format", document.getElementById("format").value);
-  formData.append("voiceLanguage", document.getElementById("voiceLanguage").value);
-  formData.append("voiceType", document.getElementById("voiceType").value);
-  formData.append("voiceScript", document.getElementById("voiceScript").value);
-  formData.append("backgroundMusic", document.getElementById("backgroundMusic").checked);
-  formData.append("soundEffects", document.getElementById("soundEffects").checked);
-
-  if (file) {
-    formData.append("referenceImage", file);
+  if(!data.videoUrl){
+   throw new Error("Video URL missing.");
   }
 
-  try {
-    const response = await fetch("/api/generate-video", {
-      method: "POST",
-      body: formData
-    });
+  const preview=document.getElementById("videoPreview");
+  const download=document.getElementById("videoDownload");
 
-    if (!response.ok) throw new Error("API not connected");
+  preview.src=data.videoUrl;
+  preview.style.display="block";
 
-    const data = await response.json();
+  download.href=data.videoUrl;
+  download.style.display="block";
 
-    if (!data.videoUrl) throw new Error("Video not returned");
-
-    const video = document.getElementById("videoPreview");
-    video.src = data.videoUrl;
-    video.hidden = false;
-
-    const download = document.getElementById("videoDownload");
-    download.href = data.videoUrl;
-    download.hidden = false;
-
-    status.innerText = "Video generated successfully!";
-
-  } catch (error) {
-    status.innerText =
-      "AI Video API is not connected yet. Backend setup required.";
+  if(freeCredits>0){
+   freeCredits--;
+  }else{
+   paidCredits--;
   }
+
+  updateCredits();
+
+  status.textContent="Video generated successfully! Download below.";
+
+ }catch(error){
+  status.textContent="Video Backend/API abhi connect nahi hai. Koi credit deduct nahi hua.";
+ }finally{
+  button.disabled=false;
+ }
 }
 
+updateCredits();
 </script>
 
 </body>
-  </html>
-  
+</html>
